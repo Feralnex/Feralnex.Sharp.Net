@@ -1,0 +1,50 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.6" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.3">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Feralnex.Sharp.Net\Feralnex.Sharp.Net.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Feralnex.Sharp">
+      <HintPath>..\..\Feralnex.Sharp\Feralnex.Sharp\bin\Release\net10.0\Feralnex.Sharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Feralnex.Sharp.Exceptions">
+      <HintPath>..\..\Feralnex.Sharp.Exceptions\Feralnex.Sharp.Exceptions\bin\Release\net10.0\Feralnex.Sharp.Exceptions.dll</HintPath>
+    </Reference>
+    <Reference Include="Feralnex.Sharp.Collections">
+      <HintPath>..\..\Feralnex.Sharp.Collections\Feralnex.Sharp.Collections\bin\Release\net10.0\Feralnex.Sharp.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="Feralnex.Sharp.Threading">
+      <HintPath>..\..\Feralnex.Sharp.Threading\Feralnex.Sharp.Threading\bin\Release\net10.0\Feralnex.Sharp.Threading.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

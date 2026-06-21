@@ -1,0 +1,147 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <WarningsAsErrors>nullable</WarningsAsErrors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!-- NuGet package metadata -->
+    <PackageId>Feralnex.Sharp.Net</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Tomasz Czech</Authors>
+    <Product>Feralnex.Sharp.Net</Product>
+    <Description>A high-performance networking library for C# providing direct platform-specific socket and endpoint management via unsafe code, native memory, and function pointers. Supports TCP, UDP, IPv4/IPv6, event-driven protocols, packet framing, and IOCP-based async I/O.</Description>
+    <PackageTags>networking;tcp;udp;sockets;endpoints;high-performance;unsafe;ipv4;ipv6;iocp;async</PackageTags>
+    <PackageProjectUrl>https://github.com/Feralnex/Feralnex.Sharp.Net</PackageProjectUrl>
+    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Copyright>Copyright (c) Tomasz Czech</Copyright>
+    <RepositoryUrl>https://github.com/Feralnex/Feralnex.Sharp.Net</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+
+    <!-- Source-link: embed PDBs, ship symbol package -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.HighPerformance" Version="8.4.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Feralnex.Sharp">
+      <HintPath>..\..\Feralnex.Sharp\Feralnex.Sharp\bin\Release\net10.0\Feralnex.Sharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Feralnex.Sharp.Collections">
+      <HintPath>..\..\Feralnex.Sharp.Collections\Feralnex.Sharp.Collections\bin\Release\net10.0\Feralnex.Sharp.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="Feralnex.Sharp.Exceptions">
+      <HintPath>..\..\Feralnex.Sharp.Exceptions\Feralnex.Sharp.Exceptions\bin\Release\net10.0\Feralnex.Sharp.Exceptions.dll</HintPath>
+    </Reference>
+    <Reference Include="Feralnex.Sharp.Threading">
+      <HintPath>..\..\Feralnex.Sharp.Threading\Feralnex.Sharp.Threading\bin\Release\net10.0\Feralnex.Sharp.Threading.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Localization\CommunicationMessages.pl.Designer.cs">
+      <DependentUpon>CommunicationMessages.pl.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Localization\CommunicationMessages.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CommunicationMessages.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Localization\PacketHubMessages.pl.Designer.cs">
+      <DependentUpon>PacketHubMessages.pl.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Localization\PacketHubMessages.Designer.cs">
+      <DependentUpon>PacketHubMessages.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Localization\ExceptionMessages.pl.Designer.cs">
+      <DependentUpon>ExceptionMessages.pl.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Localization\ExceptionMessages.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ExceptionMessages.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Localization\ServerMessages.pl.Designer.cs">
+      <DependentUpon>ServerMessages.pl.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Localization\ServerMessages.Designer.cs">
+      <DependentUpon>ServerMessages.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Localization\ServiceMessages.pl.Designer.cs">
+      <DependentUpon>ServiceMessages.pl.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Localization\ServiceMessages.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ServiceMessages.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Localization\CommunicationMessages.pl.resx">
+      <LastGenOutput>CommunicationMessages.pl.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localization\CommunicationMessages.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>CommunicationMessages.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localization\PacketHubMessages.pl.resx">
+      <LastGenOutput>PacketHubMessages.pl.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localization\PacketHubMessages.resx">
+      <LastGenOutput>PacketHubMessages.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localization\ExceptionMessages.pl.resx">
+      <LastGenOutput>ExceptionMessages.pl.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localization\ExceptionMessages.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ExceptionMessages.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localization\ServerMessages.pl.resx">
+      <LastGenOutput>ServerMessages.pl.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localization\ServerMessages.resx">
+      <LastGenOutput>ServerMessages.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localization\ServiceMessages.pl.resx">
+      <LastGenOutput>ServiceMessages.pl.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Localization\ServiceMessages.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ServiceMessages.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>
